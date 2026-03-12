@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İngilis Dili — Academic & Native Səviyyə Proqramı</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f7f4;
+  --white: #ffffff;
+  --dark: #1a1a2e;
+  --text: #2d2d3a;
+  --muted: #7c7c8a;
+  --border: #e8e6e1;
+
+  --a2: #f97316;
+  --b1: #3b82f6;
+  --b2: #8b5cf6;
+  --c1: #10b981;
+  --c2: #ef4444;
+
+  --a2-light: #fff7ed;
+  --b1-light: #eff6ff;
+  --b2-light: #f5f3ff;
+  --c1-light: #ecfdf5;
+  --c2-light: #fef2f2;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* TOP NAV */
+.topbar {
+  background: var(--dark);
+  color: white;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.topbar-title span { color: #60a5fa; }
+
+.level-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.level-tab {
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  transition: all 0.2s;
+  font-family: 'Outfit', sans-serif;
+}
+
+.level-tab:hover { color: white; background: rgba(255,255,255,0.1); }
+.level-tab.active { color: white; }
+.level-tab[data-level="A2"].active { background: var(--a2); }
+.level-tab[data-level="B1"].active { background: var(--b1); }
+.level-tab[data-level="B2"].active { background: var(--b2); }
+.level-tab[data-level="C1"].active { background: var(--c1); }
+.level-tab[data-level="C2"].active { background: var(--c2); }
+
+/* MAIN LAYOUT */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 60px);
+}
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  margin-bottom: 8px;
+}
+
+.sidebar-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 20px 8px;
+}
+
+.sidebar-item {
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-item:hover { background: var(--bg); color: var(--text); }
+.sidebar-item.active { color: var(--text); background: var(--bg); font-weight: 600; }
+.sidebar-item[data-section="words"].active { border-left-color: var(--a2); color: var(--a2); }
+.sidebar-item[data-section="grammar"].active { border-left-color: var(--b1); color: var(--b1); }
+.sidebar-item[data-section="tasks"].active { border-left-color: var(--b2); color: var(--b2); }
+.sidebar-item[data-section="reading"].active { border-left-color: var(--c1); color: var(--c1); }
+.sidebar-item[data-section="listening"].active { border-left-color: var(--c2); color: var(--c2); }
+.sidebar-item[data-section="schedule"].active { border-left-color: #f59e0b; color: #f59e0b; }
+
+/* CONTENT */
+.content {
+  padding: 40px;
+  max-width: 900px;
+}
+
+.section-panel { display: none; }
+.section-panel.active { display: block; }
+
+/* Level header */
+.level-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.level-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+
+.level-meta h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.level-meta p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Cards */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Word cards */
+.words-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.word-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.word-card:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+.word-en {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 2px;
+}
+
+.word-pron {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.word-az {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--b1);
+  margin-bottom: 8px;
+}
+
+.word-example {
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5;
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+}
+
+.word-example em { color: var(--text); font-style: normal; font-weight: 500; }
+
+/* Grammar */
+.grammar-rule {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.grammar-rule h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.grammar-rule p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.formula {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--dark);
+  color: #60a5fa;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.examples-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.examples-list li {
+  font-size: 13px;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 8px;
+  border-left: 3px solid var(--b1);
+  color: var(--text);
+}
+
+.examples-list li span { color: var(--muted); font-size: 12px; display: block; }
+
+/* Tasks */
+.task-item {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.task-item h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.fill-blank {
+  font-size: 15px;
+  line-height: 2;
+  color: var(--text);
+}
+
+.blank {
+  display: inline-block;
+  width: 80px;
+  border-bottom: 2px solid var(--b2);
+  margin: 0 4px;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  color: var(--b2);
+  font-weight: 600;
+}
+
+.answer-btn {
+  margin-top: 12px;
+  padding: 8px 20px;
+  background: var(--dark);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: opacity 0.2s;
+}
+
+.answer-btn:hover { opacity: 0.85; }
+
+.answers {
+  display: none;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: #ecfdf5;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #065f46;
+  font-weight: 500;
+}
+
+.answers.show { display: block; }
+
+/* Reading */
+.reading-text {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.reading-text strong { color: var(--dark); }
+
+.vocab-highlight {
+  background: #fef9c3;
+  border-radius: 4px;
+  padding: 1px 4px;
+  cursor: help;
+  position: relative;
+}
+
+.questions-list {
+  list-style: none;
+  counter-reset: q;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.questions-list li {
+  counter-increment: q;
+  font-size: 14px;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-radius: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.questions-list li::before {
+  content: counter(q) ".";
+  font-weight: 700;
+  color: var(--c1);
+  min-width: 20px;
+}
+
+/* Listening */
+.video-card {
+  background: var(--dark);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: white;
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.video-card:hover { transform: translateX(4px); opacity: 0.9; }
+
+.video-thumb {
+  width: 60px;
+  height: 44px;
+  background: #ef4444;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.video-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.video-info p { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+.video-level {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Schedule */
+.day-plan {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.day-header {
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 15px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.day-time {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.day-items {
+  background: var(--white);
+}
+
+.day-item {
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.day-item:last-child { border-bottom: none; }
+
+.time-slot {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 50px;
+}
+
+.task-name { font-weight: 500; flex: 1; }
+.task-dur {
+  font-size: 12px;
+  color: white;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* Progress bar */
+.progress-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+.progress-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.progress-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.progress-label { min-width: 80px; font-weight: 500; }
+
+.progress-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 1s ease;
+}
+
+.progress-val { min-width: 36px; text-align: right; color: var(--muted); font-size: 12px; }
+
+/* Tags */
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.tip-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #78350f;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.tip-box strong { color: #92400e; }
+
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .level-tabs { gap: 2px; }
+  .level-tab { padding: 5px 10px; font-size: 12px; }
+  .content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">🇬🇧 <span>English</span> Proqramı — Academic & Native</div>
+  <div class="level-tabs">
+    <button class="level-tab active" data-level="A2" onclick="setLevel('A2')">A2</button>
+    <button class="level-tab" data-level="B1" onclick="setLevel('B1')">B1</button>
+    <button class="level-tab" data-level="B2" onclick="setLevel('B2')">B2</button>
+    <button class="level-tab" data-level="C1" onclick="setLevel('C1')">C1</button>
+    <button class="level-tab" data-level="C2" onclick="setLevel('C2')">C2</button>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Bölmələr</div>
+      <div class="sidebar-item active" data-section="schedule" onclick="setSection('schedule')">📅 Gündəlik Plan</div>
+      <div class="sidebar-item" data-section="words" onclick="setSection('words')">📖 Yeni Sözlər</div>
+      <div class="sidebar-item" data-section="grammar" onclick="setSection('grammar')">✏️ Qrammatika</div>
+      <div class="sidebar-item" data-section="tasks" onclick="setSection('tasks')">📝 Tapşırıqlar</div>
+      <div class="sidebar-item" data-section="reading" onclick="setSection('reading')">📰 Oxuma Mətni</div>
+      <div class="sidebar-item" data-section="listening" onclick="setSection('listening')">🎧 Dinləmə / Video</div>
+    </div>
+  </div>
+
+  <div class="content" id="main-content">
+    <!-- Dynamically rendered -->
+  </div>
+</div>
+
+<script>
+const data = {
+  A2: {
+    color: '#f97316',
+    light: '#fff7ed',
+    emoji: '🌱',
+    title: 'Başlanğıc — A2 Səviyyəsi',
+    desc: 'Gündəlik danışıq, əsas cümlələr, sadə qrammatika · Müddət: 6–8 həftə',
+    schedule: [
+      { day: 'Səhər (08:00–08:45)', color: '#f97316', items: [
+        { time: '08:00', task: '🔤 10 yeni söz öyrən (kart metodu)', dur: '15 dəq' },
+        { time: '08:15', task: '✏️ Qrammatika qaydası + 5 cümlə yaz', dur: '20 dəq' },
+        { time: '08:35', task: '🔁 Dünənki sözləri təkrar et', dur: '10 dəq' },
+      ]},
+      { day: 'Günorta (12:30–13:00)', color: '#ea580c', items: [
+        { time: '12:30', task: '📰 Sadə mətn oxu (100–150 söz)', dur: '15 dəq' },
+        { time: '12:45', task: '📝 Tapşırıqları tamamla', dur: '15 dəq' },
+      ]},
+      { day: 'Axşam (19:00–19:45)', color: '#c2410c', items: [
+        { time: '19:00', task: '🎧 YouTube: "English with Lucy" — 1 video', dur: '20 dəq' },
+        { time: '19:20', task: '🗣️ 5 cümləni ucadan oxu / təkrarla', dur: '10 dəq' },
+        { time: '19:30', task: '📒 Gündəlik qeyd: 3 cümlə ingiliscə yaz', dur: '15 dəq' },
+      ]},
+    ],
+    words: [
+      { en: 'achieve', pron: '/əˈtʃiːv/', az: 'nail olmaq, əldə etmək', ex: 'She worked hard to <em>achieve</em> her goals.' },
+      { en: 'describe', pron: '/dɪˈskraɪb/', az: 'təsvir etmək', ex: 'Can you <em>describe</em> the problem?' },
+      { en: 'improve', pron: '/ɪmˈpruːv/', az: 'yaxşılaşdırmaq', ex: 'I want to <em>improve</em> my English.' },
+      { en: 'explain', pron: '/ɪkˈspleɪn/', az: 'izah etmək', ex: 'Please <em>explain</em> this word.' },
+      { en: 'decide', pron: '/dɪˈsaɪd/', az: 'qərar vermək', ex: 'We need to <em>decide</em> today.' },
+      { en: 'remember', pron: '/rɪˈmembər/', az: 'xatırlamaq', ex: 'Do you <em>remember</em> her name?' },
+      { en: 'suggest', pron: '/səˈdʒest/', az: 'təklif etmək', ex: 'I <em>suggest</em> we start early.' },
+      { en: 'understand', pron: '/ˌʌndəˈstænd/', az: 'başa düşmək', ex: 'I don\'t <em>understand</em> this question.' },
+      { en: 'compare', pron: '/kəmˈpeər/', az: 'müqayisə etmək', ex: 'Let\'s <em>compare</em> the two options.' },
+      { en: 'continue', pron: '/kənˈtɪnjuː/', az: 'davam etmək', ex: 'Please <em>continue</em> your story.' },
+    ],
+    grammar: {
+      title: 'Present Simple & Present Continuous',
+      rules: [
+        {
+          name: 'Present Simple — Adi hal, vərdiş',
+          desc: 'Hər gün, həmişə, tez-tez baş verən hadisələr üçün işlənir.',
+          formula: 'Subject + V(s/es) + Object',
+          examples: [
+            { en: 'I study English every day.', az: 'Hər gün ingilis dili öyrənirəm.' },
+            { en: 'She works in a bank.', az: 'O, bankda işləyir.' },
+            { en: 'They don\'t eat meat.', az: 'Onlar ət yemirlər.' },
+          ]
+        },
+        {
+          name: 'Present Continuous — İndi baş verən',
+          desc: 'Hal-hazırda, danışıq anında baş verən hadisələr üçün.',
+          formula: 'Subject + am/is/are + V-ing',
+          examples: [
+            { en: 'I am learning English now.', az: 'İndi ingilis dili öyrənirəm.' },
+            { en: 'She is reading a book.', az: 'O, kitab oxuyur.' },
+            { en: 'They are not sleeping.', az: 'Onlar yatmırlar.' },
+          ]
+        }
+      ]
+    },
+    tasks: [
+      {
+        type: 'Boşluqları doldurun',
+        items: [
+          { q: 'She ___ (work) every day.', a: 'works' },
+          { q: 'They ___ (play) football now.', a: 'are playing' },
+          { q: 'I ___ (not/like) coffee.', a: "don't like" },
+          { q: 'He ___ (read) a book at the moment.', a: 'is reading' },
+        ]
+      }
+    ],
+    reading: {
+      title: 'My Daily Routine',
+      text: `<strong>My name is Sara.</strong> I wake up at 7 o\'clock every morning. I <span class="vocab-highlight" title="duş qəbul etmək">have a shower</span> and eat breakfast. I usually eat eggs and drink coffee. Then I go to work by bus.\n\nAt work, I <span class="vocab-highlight" title="görüş">have meetings</span> with my team. We <span class="vocab-highlight" title="müzakirə etmək">discuss</span> our projects and <span class="vocab-highlight" title="plan etmək">plan</span> the day. I eat lunch at 1 pm. After work, I go home and cook dinner.\n\nIn the evening, I study English for one hour. I watch English videos and write new words in my notebook. I go to bed at 11 pm.`,
+      questions: [
+        'What time does Sara wake up?',
+        'How does she go to work?',
+        'What does she do in the evening?',
+        'What does she eat for breakfast?',
+      ]
+    },
+    listening: [
+      { title: 'English with Lucy — Beginner Lessons', channel: 'English with Lucy', level: 'A2', url: 'https://www.youtube.com/@EnglishwithLucy', color: '#ef4444' },
+      { title: 'BBC Learning English — 6 Minute English', channel: 'BBC Learning English', level: 'A2–B1', url: 'https://www.youtube.com/@bbclearningenglish', color: '#1d4ed8' },
+      { title: 'Learn English with TV Series', channel: 'Learn English with TV Series', level: 'A2', url: 'https://www.youtube.com/@LearnEnglishWithTVSeries', color: '#7c3aed' },
+      { title: 'EngVid — Beginners', channel: 'engVid', level: 'A2', url: 'https://www.youtube.com/@engvid', color: '#059669' },
+    ]
+  },
+
+  B1: {
+    color: '#3b82f6',
+    light: '#eff6ff',
+    emoji: '📘',
+    title: 'Orta Səviyyə — B1',
+    desc: 'Mürəkkəb cümlələr, fikirləri ifadə etmə, müzakirə · Müddət: 8–10 həftə',
+    schedule: [
+      { day: 'Səhər (07:45–08:30)', color: '#3b82f6', items: [
+        { time: '07:45', task: '🔤 15 yeni söz — kontekstdə öyrən', dur: '20 dəq' },
+        { time: '08:05', task: '✏️ Qrammatika + 5 cümlə yaz', dur: '15 dəq' },
+        { time: '08:20', task: '🔁 Flashcard — Anki tətbiqi', dur: '10 dəq' },
+      ]},
+      { day: 'Günorta (12:00–12:45)', color: '#2563eb', items: [
+        { time: '12:00', task: '📰 Orta səviyyəli mətn oxu (200–300 söz)', dur: '20 dəq' },
+        { time: '12:20', task: '📝 Mətn üzrə tapşırıqlar + suallar', dur: '25 dəq' },
+      ]},
+      { day: 'Axşam (19:00–20:00)', color: '#1d4ed8', items: [
+        { time: '19:00', task: '🎧 TED-Ed və ya BBC — 1 video (alt yazısız)', dur: '15 dəq' },
+        { time: '19:15', task: '✍️ Videonun mövzusunda 1 abzas yaz', dur: '20 dəq' },
+        { time: '19:35', task: '🗣️ Özünü lentə al — 2 dəqiqə danış', dur: '10 dəq' },
+        { time: '19:45', task: '📒 Gündəlik 5 cümlə qeyd', dur: '15 dəq' },
+      ]},
+    ],
+    words: [
+      { en: 'although', pron: '/ɔːlˈðoʊ/', az: 'baxmayaraq ki, lakin', ex: '<em>Although</em> it was raining, we went out.' },
+      { en: 'furthermore', pron: '/ˈfɜːrðərmɔːr/', az: 'bundan əlavə, üstəlik', ex: '<em>Furthermore</em>, the study shows new results.' },
+      { en: 'significant', pron: '/sɪɡˈnɪfɪkənt/', az: 'əhəmiyyətli, mühüm', ex: 'This is a <em>significant</em> change in policy.' },
+      { en: 'challenge', pron: '/ˈtʃælɪndʒ/', az: 'çətinlik, sınaq', ex: 'Learning English is a <em>challenge</em> I enjoy.' },
+      { en: 'opportunity', pron: '/ˌɒpəˈtjuːnɪti/', az: 'fürsət, imkan', ex: 'This is a great <em>opportunity</em> for growth.' },
+      { en: 'evidence', pron: '/ˈevɪdəns/', az: 'sübut, dəlil', ex: 'There is strong <em>evidence</em> for this theory.' },
+      { en: 'whereas', pron: '/werˈæz/', az: 'halbuki, isə', ex: 'I like tea, <em>whereas</em> she prefers coffee.' },
+      { en: 'consequently', pron: '/ˈkɒnsɪkwəntli/', az: 'nəticə etibarilə, buna görə', ex: '<em>Consequently</em>, prices have increased.' },
+      { en: 'reliable', pron: '/rɪˈlaɪəbəl/', az: 'etibarlı, güvənilir', ex: 'He is a very <em>reliable</em> person.' },
+      { en: 'aware', pron: '/əˈweər/', az: 'xəbərdar, məlumatlı', ex: 'Are you <em>aware</em> of the risks?' },
+    ],
+    grammar: {
+      title: 'Past Simple vs Present Perfect',
+      rules: [
+        {
+          name: 'Past Simple — Bitmiş keçmiş',
+          desc: 'Müəyyən zaman göstərici ilə keçmişdə baş vermiş hadisə.',
+          formula: 'Subject + V2 (did/didn\'t)',
+          examples: [
+            { en: 'I visited London last year.', az: 'Keçən il Londona getdim.' },
+            { en: 'She didn\'t call me yesterday.', az: 'Dünən mənə zəng etmədi.' },
+            { en: 'Did you finish the report?', az: 'Hesabatı bitirdin?' },
+          ]
+        },
+        {
+          name: 'Present Perfect — Təcrübə / nəticə',
+          desc: 'Zaman göstəricisi yoxdur — nəticə, təcrübə, hal-hazıra bağlı keçmiş.',
+          formula: 'Subject + have/has + V3',
+          examples: [
+            { en: 'I have visited London twice.', az: 'Londona iki dəfə getmişəm.' },
+            { en: 'She has already finished.', az: 'O artıq bitirmişdir.' },
+            { en: 'Have you ever eaten sushi?', az: 'Heç vaxt suşi yemisən?' },
+          ]
+        }
+      ]
+    },
+    tasks: [
+      {
+        type: 'Past Simple yoxsa Present Perfect?',
+        items: [
+          { q: 'I ___ (see) that film last week.', a: 'saw' },
+          { q: 'She ___ (never/visit) Paris.', a: "has never visited" },
+          { q: '___ you ___ (finish) the task yet?', a: 'Have ... finished' },
+          { q: 'We ___ (meet) in 2019.', a: 'met' },
+        ]
+      }
+    ],
+    reading: {
+      title: 'The Benefits of Learning a Second Language',
+      text: `<strong>Learning a second language</strong> is one of the most <span class="vocab-highlight" title="faydalı">beneficial</span> things you can do for your brain. Research shows that bilingual people are better at <span class="vocab-highlight" title="diqqəti cəmləmək">focusing</span> and <span class="vocab-highlight" title="çoxlu işi eyni anda etmək">multitasking</span>.\n\n<strong>Furthermore,</strong> knowing another language opens new career <span class="vocab-highlight" title="imkanlar">opportunities</span>. In today\'s global economy, companies <span class="vocab-highlight" title="üstünlük verirlər">prefer</span> employees who can communicate in more than one language.\n\n<strong>Although</strong> learning a language requires time and effort, the <span class="vocab-highlight" title="mükafatlar">rewards</span> are significant. You can access information in its original form, understand different cultures, and <span class="vocab-highlight" title="zehni cəhətdən aktiv qalmaq">keep your mind sharp</span>.`,
+      questions: [
+        'What are two cognitive benefits of learning a language?',
+        'Why do companies prefer bilingual employees?',
+        'What word means "profitable / useful"? (paragraph 1)',
+        'How does the author feel about language learning? Give evidence.',
+      ]
+    },
+    listening: [
+      { title: 'TED-Ed — Short Educational Talks', channel: 'TED-Ed', level: 'B1', url: 'https://www.youtube.com/@TEDed', color: '#ef4444' },
+      { title: 'BBC 6 Minute English', channel: 'BBC Learning English', level: 'B1', url: 'https://www.youtube.com/@bbclearningenglish', color: '#1d4ed8' },
+      { title: 'Speak English with Vanessa', channel: 'Speak English with Vanessa', level: 'B1–B2', url: 'https://www.youtube.com/@SpeakEnglishWithVanessa', color: '#7c3aed' },
+      { title: 'VOA Learning English', channel: 'VOA Learning English', level: 'B1', url: 'https://www.youtube.com/@VOALearningEnglish', color: '#059669' },
+    ]
+  },
+
+  B2: {
+    color: '#8b5cf6',
+    light: '#f5f3ff',
+    emoji: '🚀',
+    title: 'Yuxarı Orta — B2',
+    desc: 'Akademik ingilis, abstrakt fikirlər, mürəkkəb qrammatika · Müddət: 10–12 həftə',
+    schedule: [
+      { day: 'Səhər (07:30–08:30)', color: '#8b5cf6', items: [
+        { time: '07:30', task: '🔤 15–20 akademik söz (AWL listindən)', dur: '20 dəq' },
+        { time: '07:50', task: '✏️ Qrammatika — mürəkkəb strukturlar', dur: '20 dəq' },
+        { time: '08:10', task: '📰 News in Levels / The Guardian oxu', dur: '20 dəq' },
+      ]},
+      { day: 'Günorta (12:00–13:00)', color: '#7c3aed', items: [
+        { time: '12:00', task: '✍️ 150 söz — rəy / esse yaz', dur: '30 dəq' },
+        { time: '12:30', task: '📝 Tapşırıqlar: subjunctive, conditionals', dur: '30 dəq' },
+      ]},
+      { day: 'Axşam (19:00–20:30)', color: '#6d28d9', items: [
+        { time: '19:00', task: '🎧 Podcast: "BBC Global News" — 20 dəq', dur: '20 dəq' },
+        { time: '19:20', task: '🗣️ Shadowing — native spiker ilə eyni vaxtda danış', dur: '20 dəq' },
+        { time: '19:40', task: '📚 Academic paper — abstract oxu', dur: '20 dəq' },
+        { time: '20:00', task: '📒 10 yeni söz + 2 abzas qeyd', dur: '30 dəq' },
+      ]},
+    ],
+    words: [
+      { en: 'albeit', pron: '/ɔːlˈbiːɪt/', az: 'baxmayaraq ki, əgərçi', ex: 'It was a success, <em>albeit</em> a small one.' },
+      { en: 'counterpart', pron: '/ˈkaʊntərpɑːrt/', az: 'ekvivalent, analoq', ex: 'The British minister met her German <em>counterpart</em>.' },
+      { en: 'predominant', pron: '/prɪˈdɒmɪnənt/', az: 'üstünlük təşkil edən', ex: 'English is the <em>predominant</em> language of science.' },
+      { en: 'nuance', pron: '/ˈnjuːɑːns/', az: 'incəlik, nüans', ex: 'The <em>nuance</em> of this word is hard to translate.' },
+      { en: 'substantiate', pron: '/səbˈstænʃieɪt/', az: 'əsaslandırmaq, sübut etmək', ex: 'Can you <em>substantiate</em> this claim?' },
+      { en: 'scrutiny', pron: '/ˈskruːtɪni/', az: 'ciddi yoxlama, nəzarət', ex: 'The data is under close <em>scrutiny</em>.' },
+      { en: 'ambiguous', pron: '/æmˈbɪɡjuəs/', az: 'qeyri-müəyyən, çoxmənalı', ex: 'His answer was deliberately <em>ambiguous</em>.' },
+      { en: 'pragmatic', pron: '/præɡˈmætɪk/', az: 'praktik, realist', ex: 'We need a <em>pragmatic</em> solution.' },
+      { en: 'implicit', pron: '/ɪmˈplɪsɪt/', az: 'gizli, örtülü, dolayı', ex: 'There is an <em>implicit</em> agreement between them.' },
+      { en: 'proliferate', pron: '/prəˈlɪfəreɪt/', az: 'sürətlə artmaq, yayılmaq', ex: 'Social media platforms <em>proliferated</em> in the 2010s.' },
+    ],
+    grammar: {
+      title: 'Conditionals (0, 1, 2, 3) + Mixed',
+      rules: [
+        {
+          name: '2nd Conditional — Gerçək olmayan hal',
+          desc: 'Xəyal, mümkünsüz və ya gerçək olmayan vəziyyətlər.',
+          formula: 'If + Past Simple, would + base verb',
+          examples: [
+            { en: 'If I had more time, I would study abroad.', az: 'Daha çox vaxtım olsaydı, xaricdə oxuyardım.' },
+            { en: 'She would travel more if she were rich.', az: 'Varlı olsaydı, daha çox səyahət edərdi.' },
+          ]
+        },
+        {
+          name: '3rd Conditional — Keçmişdəki xəyal',
+          desc: 'Artıq baş vermiş hadisənin fərqli nəticəsini xəyal etmək.',
+          formula: 'If + Past Perfect, would have + V3',
+          examples: [
+            { en: 'If I had studied harder, I would have passed.', az: 'Daha çox çalışsaydım, keçərdim.' },
+            { en: 'She would have called if she had known.', az: 'Bilsəydi, zəng edərdi.' },
+          ]
+        }
+      ]
+    },
+    tasks: [
+      {
+        type: 'Conditional cümlələr düzəldin',
+        items: [
+          { q: 'If I ___ (be) you, I would accept the offer.', a: 'were' },
+          { q: 'She would have passed if she ___ (study) more.', a: 'had studied' },
+          { q: 'If they ___ (arrive) earlier, they would have met him.', a: 'had arrived' },
+          { q: 'I would tell you if I ___ (know) the answer.', a: 'knew' },
+        ]
+      }
+    ],
+    reading: {
+      title: 'Artificial Intelligence and the Future of Work',
+      text: `The <span class="vocab-highlight" title="sürətlə yayılması">proliferation</span> of artificial intelligence technologies has sparked intense debate about the future of employment. <strong>While proponents argue</strong> that AI will create new job categories, critics maintain that the <span class="vocab-highlight" title="yerindən edilmə">displacement</span> of workers will outpace job creation.\n\n<strong>From a pragmatic standpoint,</strong> the evidence remains <span class="vocab-highlight" title="qeyri-müəyyən">ambiguous</span>. Historical <span class="vocab-highlight" title="nümunələr">precedents</span>, such as the Industrial Revolution, suggest that technological <span class="vocab-highlight" title="pozulma">disruption</span> ultimately generates more employment than it eliminates. <strong>However,</strong> the speed of current AI development is <span class="vocab-highlight" title="misilsiz">unprecedented</span>.\n\nPolicymakers face a <span class="vocab-highlight" title="mürəkkəb">nuanced</span> challenge: how to regulate AI development while fostering innovation.`,
+      questions: [
+        'What is the central debate described in paragraph 1?',
+        'What historical example does the author cite? Why?',
+        'What does "unprecedented" mean in context? (para 2)',
+        'Do you think the author supports or opposes AI development? Justify.',
+      ]
+    },
+    listening: [
+      { title: 'TED Talks — Full Length (with subtitles)', channel: 'TED', level: 'B2', url: 'https://www.youtube.com/@TED', color: '#ef4444' },
+      { title: 'BBC Global News Podcast', channel: 'BBC', level: 'B2', url: 'https://www.bbc.co.uk/sounds/play/p02nq0lx', color: '#1d4ed8' },
+      { title: 'Crash Course — Educational Series', channel: 'CrashCourse', level: 'B2', url: 'https://www.youtube.com/@crashcourse', color: '#f59e0b' },
+      { title: 'Kurzgesagt — In a Nutshell', channel: 'Kurzgesagt', level: 'B2', url: 'https://www.youtube.com/@kurzgesagt', color: '#7c3aed' },
+    ]
+  },
+
+  C1: {
+    color: '#10b981',
+    light: '#ecfdf5',
+    emoji: '🎓',
+    title: 'Təkmil Səviyyə — C1',
+    desc: 'Akademik yazı, mürəkkəb danışıq, professional ingilis · Müddət: 12–16 həftə',
+    schedule: [
+      { day: 'Səhər (07:00–08:30)', color: '#10b981', items: [
+        { time: '07:00', task: '📚 Academic paper oxu (15–20 dəq)', dur: '20 dəq' },
+        { time: '07:20', task: '🔤 10 söz: kolokasiyalar + akademik ifadələr', dur: '20 dəq' },
+        { time: '07:40', task: '✏️ Inversion / Cleft sentences təcrübəsi', dur: '30 dəq' },
+      ]},
+      { day: 'Günorta (12:00–13:00)', color: '#059669', items: [
+        { time: '12:00', task: '✍️ 250 söz academic essay (IELTS/TOEFL tipli)', dur: '40 dəq' },
+        { time: '12:40', task: '📝 Özünün essesini yoxla + yenidən yaz', dur: '20 dəq' },
+      ]},
+      { day: 'Axşam (19:00–21:00)', color: '#047857', items: [
+        { time: '19:00', task: '🎧 Lex Fridman / Andrew Huberman podcast', dur: '30 dəq' },
+        { time: '19:30', task: '🗣️ Shadowing + öz fikirini ifadə et', dur: '20 dəq' },
+        { time: '19:50', task: '📖 The Economist / Nature — 1 məqalə', dur: '30 dəq' },
+        { time: '20:20', task: '📒 Esse plan + outline hazırla', dur: '40 dəq' },
+      ]},
+    ],
+    words: [
+      { en: 'propensity', pron: '/prəˈpensɪti/', az: 'meyl, meyil, istedad', ex: 'He has a <em>propensity</em> for risk-taking.' },
+      { en: 'dichotomy', pron: '/daɪˈkɒtəmi/', az: 'ziddiyyət, ikili bölgü', ex: 'There is a clear <em>dichotomy</em> between theory and practice.' },
+      { en: 'elucidate', pron: '/ɪˈluːsɪdeɪt/', az: 'aydınlatmaq, izah etmək', ex: 'Could you <em>elucidate</em> your argument?' },
+      { en: 'efficacious', pron: '/ˌefɪˈkeɪʃəs/', az: 'effektiv, təsirli', ex: 'The treatment proved highly <em>efficacious</em>.' },
+      { en: 'conjecture', pron: '/kənˈdʒektʃər/', az: 'fərziyyə, ehtimal', ex: 'This remains <em>conjecture</em> without data.' },
+      { en: 'epistemology', pron: '/ɪˌpɪstɪˈmɒlədʒi/', az: 'bilik nəzəriyyəsi, epistemologiya', ex: '<em>Epistemology</em> asks: how do we know what we know?' },
+      { en: 'obfuscate', pron: '/ˈɒbfʌskeɪt/', az: 'bulandırmaq, anlaşılmaz etmək', ex: 'Politicians often <em>obfuscate</em> the real issues.' },
+      { en: 'quintessential', pron: '/ˌkwɪntɪˈsenʃəl/', az: 'ən tipik, özünəməxsus', ex: 'Oxford is the <em>quintessential</em> English city.' },
+      { en: 'serendipity', pron: '/ˌserənˈdɪpɪti/', az: 'gözlənilməz xoşbəxt kəşf', ex: 'Many discoveries happen by <em>serendipity</em>.' },
+      { en: 'juxtapose', pron: '/ˈdʒʌkstəpəʊz/', az: 'yanına qoymaq, müqayisəli yerləşdirmək', ex: 'The author <em>juxtaposes</em> wealth and poverty.' },
+    ],
+    grammar: {
+      title: 'Inversion & Cleft Sentences',
+      rules: [
+        {
+          name: 'Formal Inversion — Vurğu üçün',
+          desc: 'Akademik yazıda cümləyə güc qatmaq üçün işlənir. Heç vaxt/nadir hallarda başlayan cümlələrdə.',
+          formula: 'Negative adverb + Auxiliary + Subject + Verb',
+          examples: [
+            { en: 'Never have I seen such dedication.', az: 'Heç vaxt belə fədakarlıq görmədim.' },
+            { en: 'Not only did she pass, but she excelled.', az: 'Təkcə keçmədi, həm də parlaq nəticə göstərdi.' },
+            { en: 'Rarely does one encounter such clarity.', az: 'Nadir hallarda belə aydınlığa rast gəlinir.' },
+          ]
+        },
+        {
+          name: 'Cleft Sentences — Vurğulamaq üçün',
+          desc: 'Cümlənin bir hissəsini vurğulamaq üçün it/what ilə yenidən quruluş.',
+          formula: 'It is/was + [focus] + that/who + rest',
+          examples: [
+            { en: 'It was Einstein who developed relativity.', az: 'Nisbilik nəzəriyyəsini inkişaf etdirən Einstein idi.' },
+            { en: 'What I need is more practice.', az: 'Mənə lazım olan daha çox təcrübədir.' },
+          ]
+        }
+      ]
+    },
+    tasks: [
+      {
+        type: 'Inversiyalı cümlə qurun',
+        items: [
+          { q: 'I have never seen such a brilliant solution. → Never ___', a: 'Never have I seen such a brilliant solution.' },
+          { q: 'She not only won but also broke the record. → Not only ___', a: 'Not only did she win, but she also broke the record.' },
+          { q: 'You will rarely find such quality. → Rarely ___', a: 'Rarely will you find such quality.' },
+        ]
+      }
+    ],
+    reading: {
+      title: 'The Epistemology of Scientific Knowledge',
+      text: `The <span class="vocab-highlight" title="bilik nəzəriyyəsi">epistemological</span> foundations of scientific inquiry rest upon a fundamental <span class="vocab-highlight" title="ziddiyyət">dichotomy</span>: the tension between <span class="vocab-highlight" title="empirik">empirical</span> observation and theoretical <span class="vocab-highlight" title="fərziyyə">conjecture</span>.\n\n<strong>Karl Popper's falsificationism</strong> posits that scientific theories can never be definitively proven — they can only be <span class="vocab-highlight" title="təkzib edilmək">falsified</span>. This <span class="vocab-highlight" title="paradoksal görünən">seemingly counterintuitive</span> claim has nonetheless proven <span class="vocab-highlight" title="son dərəcə təsirli">highly efficacious</span> as a framework for scientific progress.\n\n<strong>What remains contested</strong> is the extent to which social and cultural factors <span class="vocab-highlight" title="daxil olur">permeate</span> ostensibly objective scientific practice — a question that <span class="vocab-highlight" title="birlikdə qoymaq">juxtaposes</span> positivism against constructivism.`,
+      questions: [
+        'What central dichotomy does the author identify?',
+        'Explain Popper\'s falsificationism in your own words.',
+        'What does "ostensibly" mean? How does it change the sentence\'s meaning?',
+        'Write a 3-sentence response: Do you think science is truly objective?',
+      ]
+    },
+    listening: [
+      { title: 'Lex Fridman Podcast — AI, Science, Philosophy', channel: 'Lex Fridman', level: 'C1', url: 'https://www.youtube.com/@lexfridman', color: '#1a1a2e' },
+      { title: 'Andrew Huberman Lab — Neuroscience', channel: 'Huberman Lab', level: 'C1', url: 'https://www.youtube.com/@hubermanlab', color: '#059669' },
+      { title: 'The Economist — Audio Edition', channel: 'The Economist', level: 'C1', url: 'https://www.youtube.com/@theeconomist', color: '#ef4444' },
+      { title: 'Intelligence Squared Debates', channel: 'Intelligence Squared', level: 'C1', url: 'https://www.youtube.com/@intelligencesquared', color: '#7c3aed' },
+    ]
+  },
+
+  C2: {
+    color: '#ef4444',
+    light: '#fef2f2',
+    emoji: '👑',
+    title: 'Mastery — C2 Native Səviyyəsi',
+    desc: 'İdiomlar, nüanslar, professor səviyyəli yazı, tam axıcılıq · Müddət: 16+ həftə',
+    schedule: [
+      { day: 'Səhər (06:30–08:00)', color: '#ef4444', items: [
+        { time: '06:30', task: '📰 The Economist / NYT / Nature — 1 məqalə', dur: '30 dəq' },
+        { time: '07:00', task: '✍️ Critical analysis — 300 söz esse', dur: '40 dəq' },
+        { time: '07:40', task: '🔤 5 idiom + 5 kolokasiya mənimsə', dur: '20 dəq' },
+      ]},
+      { day: 'Günorta (12:00–13:30)', color: '#dc2626', items: [
+        { time: '12:00', task: '📚 Academic journal paper oxu + annotasiya', dur: '45 dəq' },
+        { time: '12:45', task: '🗣️ Öyrəndiklərini ucadan izah et (Feynman)', dur: '20 dəq' },
+        { time: '13:05', task: '✏️ Peer review: başqasının mətnini redaktə et', dur: '25 dəq' },
+      ]},
+      { day: 'Axşam (19:00–21:30)', color: '#b91c1c', items: [
+        { time: '19:00', task: '🎧 Native podcast — heç bir alt yazı yoxdur', dur: '30 dəq' },
+        { time: '19:30', task: '🗣️ Debate/müzakirə — Reddit, Quora mövzuları', dur: '30 dəq' },
+        { time: '20:00', task: '📖 Ədəbi mətn — Orwell, Hemingway, Nabokov', dur: '30 dəq' },
+        { time: '20:30', task: '📒 Reflective journal — 1 gün, 200 söz', dur: '30 dəq' },
+      ]},
+    ],
+    words: [
+      { en: 'sycophantic', pron: '/ˌsɪkəˈfæntɪk/', az: 'yaltaq, xoşagəlmək üçün əl çalan', ex: 'The <em>sycophantic</em> praise annoyed the professor.' },
+      { en: 'mellifluous', pron: '/məˈlɪfluəs/', az: 'şirin səsli, musiqili', ex: 'Her <em>mellifluous</em> voice filled the hall.' },
+      { en: 'perspicacious', pron: '/ˌpɜːspɪˈkeɪʃəs/', az: 'kəskin zehinli, anlayışlı', ex: 'A <em>perspicacious</em> reader notices the irony.' },
+      { en: 'recalcitrant', pron: '/rɪˈkælsɪtrənt/', az: 'inadkar, itaətsiz', ex: 'The <em>recalcitrant</em> student refused to comply.' },
+      { en: 'loquacious', pron: '/ləˈkweɪʃəs/', az: 'çox danışan, söz yığan', ex: 'My <em>loquacious</em> neighbour talks for hours.' },
+      { en: 'perfidious', pron: '/pəˈfɪdiəs/', az: 'xain, satqın, vəfasız', ex: 'The <em>perfidious</em> ally betrayed the treaty.' },
+      { en: 'equanimity', pron: '/ˌiːkwəˈnɪmɪti/', az: 'sakitlik, mütidillik, tarazlıq', ex: 'She faced hardship with remarkable <em>equanimity</em>.' },
+      { en: 'truculent', pron: '/ˈtrʌkjʊlənt/', az: 'aqressiv, düşmənçilik edən', ex: 'His <em>truculent</em> response shocked everyone.' },
+      { en: 'verisimilitude', pron: '/ˌverɪsɪˈmɪlɪtjuːd/', az: 'həqiqətəbənzərlik, inandırıcılıq', ex: 'The novel\'s <em>verisimilitude</em> made it gripping.' },
+      { en: 'ineffable', pron: '/ɪˈnefəbəl/', az: 'ifadə edilə bilməz, sözlə anlatılmaz', ex: 'The beauty was almost <em>ineffable</em>.' },
+    ],
+    grammar: {
+      title: 'Subjunctive + Advanced Nominal Structures',
+      rules: [
+        {
+          name: 'Subjunctive Mood — Formal yazı',
+          desc: 'Tövsiyə, tələb, vaciblik bildirən cümlələrdə. Formal akademik yazıda tez-tez görülür.',
+          formula: 'recommend/suggest/insist + that + Subject + base verb (no -s)',
+          examples: [
+            { en: 'I suggest that he be present at the meeting.', az: 'Onun görüşdə iştirak etməsini tövsiyə edirəm.' },
+            { en: 'It is essential that she submit the report.', az: 'Onun hesabatı təqdim etməsi vacibdir.' },
+            { en: 'The committee demanded that the policy be revised.', az: 'Komitə siyasətin yenidən nəzərdən keçirilməsini tələb etdi.' },
+          ]
+        },
+        {
+          name: 'Nominalization — Akademik yazının sirri',
+          desc: 'Feilləri isimə çevirərək daha formal, yığcam akdemik üslub yaratmaq.',
+          formula: 'V → Noun: develop→development, achieve→achievement, analyse→analysis',
+          examples: [
+            { en: 'We analysed the data → The analysis of the data...', az: 'Məlumatları təhlil etdik → Məlumatların təhlili...' },
+            { en: 'They decided quickly → Their decision was swift.', az: 'Tez qərar verdilər → Onların qərarı sürətli idi.' },
+          ]
+        }
+      ]
+    },
+    tasks: [
+      {
+        type: 'Nominalization — Cümləni formalaşdırın',
+        items: [
+          { q: '"They investigated the problem" → "The ___ of the problem..."', a: 'investigation' },
+          { q: '"She failed the exam" → "Her ___ in the exam..."', a: 'failure' },
+          { q: '"We discovered a new method" → "The ___ of a new method..."', a: 'discovery' },
+          { q: '"It is important to develop skills" → "Skill ___ is crucial"', a: 'development' },
+        ]
+      }
+    ],
+    reading: {
+      title: 'On the Ineffability of Aesthetic Experience',
+      text: `The philosophical problem of <span class="vocab-highlight" title="estetik ifadəsizlik">aesthetic ineffability</span> — the alleged impossibility of fully articulating the nature of beauty — has occupied thinkers from Kant to Wittgenstein. <strong>Yet the very act of attempting to describe</strong> the <span class="vocab-highlight" title="tarifsiz">ineffable</span> may itself constitute a form of understanding.\n\n<span class="vocab-highlight" title="yaltaq">Sycophantic</span> criticism, which merely celebrates without analyzing, fails to achieve the <span class="vocab-highlight" title="həqiqətəbənzərlik">verisimilitude</span> that serious aesthetics demands. A <span class="vocab-highlight" title="kəskin zehinli">perspicacious</span> critic must navigate between subjective response and objective analysis — a challenge requiring both <span class="vocab-highlight" title="mütidillik">equanimity</span> and intellectual rigour.\n\n<strong>What emerges from this tension</strong> is not a resolution but a productive <span class="vocab-highlight" title="ziddiyyət">dialectic</span> — one that the <span class="vocab-highlight" title="çox danışan">loquacious</span> critic may obscure, but the disciplined thinker can illuminate.`,
+      questions: [
+        'What philosophical problem does the passage address?',
+        'How does the author characterise "sycophantic" criticism?',
+        'Explain the "productive dialectic" mentioned in para 3.',
+        'Write a 200-word critical response: Is aesthetic experience truly ineffable?',
+      ]
+    },
+    listening: [
+      { title: 'Sean Carroll — Mindscape Podcast (Physics, Philosophy)', channel: 'Sean Carroll', level: 'C2', url: 'https://www.youtube.com/@seancarroll', color: '#1d4ed8' },
+      { title: 'In Our Time — BBC Radio 4', channel: 'BBC Radio 4', level: 'C2', url: 'https://www.bbc.co.uk/programmes/b006qykl', color: '#ef4444' },
+      { title: 'Philosophize This! Podcast', channel: 'Stephen West', level: 'C2', url: 'https://www.youtube.com/@philosophizethis', color: '#7c3aed' },
+      { title: 'Hardcore History — Dan Carlin', channel: 'Dan Carlin', level: 'C2', url: 'https://www.youtube.com/@dancarlin', color: '#f59e0b' },
+    ]
+  }
+};
+
+let currentLevel = 'A2';
+let currentSection = 'schedule';
+
+function setLevel(level) {
+  currentLevel = level;
+  document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`[data-level="${level}"]`).classList.add('active');
+  render();
+}
+
+function setSection(section) {
+  currentSection = section;
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  document.querySelector(`[data-section="${section}"]`).classList.add('active');
+  render();
+}
+
+function render() {
+  const d = data[currentLevel];
+  const content = document.getElementById('main-content');
+
+  let html = `
+    <div class="level-header">
+      <div class="level-badge" style="background:${d.color}">${currentLevel}</div>
+      <div class="level-meta">
+        <h2>${d.emoji} ${d.title}</h2>
+        <p>${d.desc}</p>
+      </div>
+    </div>
+  `;
+
+  if (currentSection === 'schedule') {
+    html += renderSchedule(d);
+  } else if (currentSection === 'words') {
+    html += renderWords(d);
+  } else if (currentSection === 'grammar') {
+    html += renderGrammar(d);
+  } else if (currentSection === 'tasks') {
+    html += renderTasks(d);
+  } else if (currentSection === 'reading') {
+    html += renderReading(d);
+  } else if (currentSection === 'listening') {
+    html += renderListening(d);
+  }
+
+  content.innerHTML = html;
+}
+
+function renderSchedule(d) {
+  let html = `<div class="tip-box">💡 <strong>Məsləhət:</strong> Hər gün eyni saatda başla — vərdiş formalaşsın. Həftədə 6 gün işlə, 1 gün istirahət et. Keçmədən irəli getmə.</div>`;
+
+  d.schedule.forEach(block => {
+    html += `<div class="day-plan">
+      <div class="day-header" style="background:${block.color}">
+        <span>${block.day}</span>
+        <span class="day-time">Gündəlik Blok</span>
+      </div>
+      <div class="day-items">`;
+    block.items.forEach(item => {
+      html += `<div class="day-item">
+        <span class="time-slot">${item.time}</span>
+        <span class="task-name">${item.task}</span>
+        <span class="task-dur" style="background:${block.color}">${item.dur}</span>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  html += `<div class="card" style="margin-top:20px">
+    <div class="card-title">📊 Həftəlik Vaxt Bölgüsü</div>
+    <div class="progress-items">
+      <div class="progress-item">
+        <span class="progress-label">Sözlər</span>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:25%;background:${d.color}"></div></div>
+        <span class="progress-val">25%</span>
+      </div>
+      <div class="progress-item">
+        <span class="progress-label">Qrammatika</span>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:20%;background:#3b82f6"></div></div>
+        <span class="progress-val">20%</span>
+      </div>
+      <div class="progress-item">
+        <span class="progress-label">Oxuma</span>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:25%;background:#10b981"></div></div>
+        <span class="progress-val">25%</span>
+      </div>
+      <div class="progress-item">
+        <span class="progress-label">Dinləmə</span>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:20%;background:#8b5cf6"></div></div>
+        <span class="progress-val">20%</span>
+      </div>
+      <div class="progress-item">
+        <span class="progress-label">Yazı</span>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:10%;background:#ef4444"></div></div>
+        <span class="progress-val">10%</span>
+      </div>
+    </div>
+  </div>`;
+
+  return html;
+}
+
+function renderWords(d) {
+  let html = `<div class="tip-box">💡 <strong>Anki tətbiqini</strong> yüklə (pulsuz) — bu sözləri ora əlavə et. Spaced repetition sistemi ilə unutmaq demək olar ki, mümkünsüzdür.</div>
+  <div class="card"><div class="card-title">📖 Günlük Söz Siyahısı (${d.words.length} söz)</div>
+  <div class="words-grid">`;
+
+  d.words.forEach(w => {
+    html += `<div class="word-card">
+      <div class="word-en">${w.en}</div>
+      <div class="word-pron">${w.pron}</div>
+      <div class="word-az">${w.az}</div>
+      <div class="word-example">${w.ex}</div>
+    </div>`;
+  });
+
+  html += `</div></div>`;
+  return html;
+}
+
+function renderGrammar(d) {
+  const g = d.grammar;
+  let html = `<div class="card"><div class="card-title">✏️ ${g.title}</div>`;
+
+  g.rules.forEach(rule => {
+    html += `<div class="grammar-rule">
+      <h4>${rule.name}</h4>
+      <p>${rule.desc}</p>
+      <div class="formula">${rule.formula}</div>
+      <ul class="examples-list">`;
+    rule.examples.forEach(ex => {
+      html += `<li>${ex.en} <span>→ ${ex.az}</span></li>`;
+    });
+    html += `</ul></div>`;
+  });
+
+  html += `</div>`;
+  return html;
+}
+
+function renderTasks(d, idx=0) {
+  let html = `<div class="tip-box">💡 <strong>Əvvəlcə özün cəhd et,</strong> sonra cavabı yoxla. Tapşırıqları dəftərə də yaz — əl yazısı yadda saxlamağı gücləndirir.</div>`;
+
+  d.tasks.forEach((task, ti) => {
+    html += `<div class="card"><div class="card-title">📝 ${task.type}</div>`;
+    task.items.forEach((item, i) => {
+      const id = `ans-${currentLevel}-${ti}-${i}`;
+      html += `<div class="task-item">
+        <h4>Tapşırıq ${i+1}</h4>
+        <div class="fill-blank">${item.q.replace('___', '<span class="blank">___</span>')}</div>
+        <button class="answer-btn" onclick="document.getElementById('${id}').classList.toggle('show')">Cavabı göstər</button>
+        <div class="answers" id="${id}">✅ Cavab: <strong>${item.a}</strong></div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  return html;
+}
+
+function renderReading(d) {
+  const r = d.reading;
+  let html = `<div class="card">
+    <div class="card-title">📰 ${r.title}</div>
+    <div class="reading-text">${r.text.replace(/\n/g, '<br><br>')}</div>
+  </div>
+  <div class="card">
+    <div class="card-title">❓ Anlama Sualları</div>
+    <ol class="questions-list">`;
+
+  r.questions.forEach(q => {
+    html += `<li>${q}</li>`;
+  });
+
+  html += `</ol></div>`;
+  return html;
+}
+
+function renderListening(d) {
+  let html = `<div class="tip-box">💡 <strong>Shadowing texnikası:</strong> Videoyu dinlə, sonra alt yazını oxuyaraq eyni zamanda danış. Bu native accent üçün ən güclü üsuldur.</div>
+  <div class="card"><div class="card-title">🎧 Tövsiyə Edilən Resurslar</div>`;
+
+  d.listening.forEach(v => {
+    html += `<a href="${v.url}" target="_blank" class="video-card" style="text-decoration:none">
+      <div class="video-thumb" style="background:${v.color}">▶️</div>
+      <div class="video-info">
+        <h4>${v.title}</h4>
+        <p>${v.channel}</p>
+      </div>
+      <span class="video-level" style="background:${v.color}">${v.level}</span>
+    </a>`;
+  });
+
+  html += `</div>
+  <div class="card">
+    <div class="card-title">🎙️ Əlavə Podcast Platformaları</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+      <span class="tag" style="background:#fee2e2;color:#b91c1c">Spotify Podcasts</span>
+      <span class="tag" style="background:#dbeafe;color:#1d4ed8">Apple Podcasts</span>
+      <span class="tag" style="background:#dcfce7;color:#166534">Google Podcasts</span>
+      <span class="tag" style="background:#f3e8ff;color:#6b21a8">YouTube Music</span>
+      <span class="tag" style="background:#fef9c3;color:#854d0e">Audible</span>
+    </div>
+  </div>`;
+
+  return html;
+}
+
+// Init
+render();
+</script>
+</body>
+</html>
